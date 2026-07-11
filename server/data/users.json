@@ -1,0 +1,12 @@
+[
+  {
+    "id": "usr-1781939649388",
+    "_id": "usr-1781939649388",
+    "email": "sayan@gmail.com",
+    "password": "$2a$10$p/Q6Y64VvuZyrXiFmhbgaept9NfgXsVxssI/I7ZWdn2yQNSS2MdGC",
+    "name": "Sayan Som",
+    "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80",
+    "streak": 5,
+    "authProvider": "email"
+  }
+]
