@@ -5,6 +5,7 @@ import InsightCard from '../components/InsightCard';
 import PomodoroTimer from '../components/PomodoroTimer';
 import Heatmap from '../components/Heatmap';
 import { Calendar, CheckCircle2, Clock3, ListFilter, Plus } from 'lucide-react';
+import DropdownSelect from '../components/ui/DropdownSelect';
 
 const isToday = (timestamp, todayKey) => {
   if (!timestamp) return false;
@@ -170,29 +171,27 @@ function Dashboard({
                 />
               </div>
               <div>
-                <label htmlFor="quick-task-topic" className="sr-only">Task category</label>
-                <select
-                  id="quick-task-topic"
+                <DropdownSelect
+                  compact
+                  ariaLabel="Task category"
                   value={quickTopic}
-                  onChange={(event) => setQuickTopic(event.target.value)}
-                  className="w-full bg-themeCard border border-themeBorder px-3 py-2 text-xs focus:outline-none focus:border-themeAccent text-themeTextH font-medium"
-                >
-                  <option value="dsa">DSA</option>
-                  <option value="dev">Dev</option>
-                  <option value="ml">Machine Learning</option>
-                  <option value="custom">Custom</option>
-                </select>
+                  onValueChange={setQuickTopic}
+                  options={[
+                    { value: 'dsa', label: 'DSA' },
+                    { value: 'dev', label: 'Dev' },
+                    { value: 'ml', label: 'Machine Learning' },
+                    { value: 'custom', label: 'Custom' }
+                  ]}
+                />
               </div>
               <div>
-                <label htmlFor="quick-task-minutes" className="sr-only">Estimated duration</label>
-                <select
-                  id="quick-task-minutes"
+                <DropdownSelect
+                  compact
+                  ariaLabel="Estimated task duration"
                   value={quickMins}
-                  onChange={(event) => setQuickMins(Number(event.target.value))}
-                  className="w-full bg-themeCard border border-themeBorder px-3 py-2 text-xs focus:outline-none focus:border-themeAccent text-themeTextH font-medium"
-                >
-                  {[15, 25, 30, 45, 60, 90].map((minutes) => <option key={minutes} value={minutes}>{minutes} min</option>)}
-                </select>
+                  onValueChange={setQuickMins}
+                  options={[15, 25, 30, 45, 60, 90].map((minutes) => ({ value: minutes, label: `${minutes} min` }))}
+                />
               </div>
               <button type="submit" className="w-full flex items-center justify-center gap-1 bg-themeAccent hover:bg-themeAccentHover text-white font-bold py-2 text-xs uppercase tracking-wider transition-colors">
                 <Plus className="w-3.5 h-3.5" /> Add

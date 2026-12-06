@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Target, Award, Plus, Trash2 } from 'lucide-react';
+import openPeepsSitting from '../assets/openpeeps/peep-sitting-10.svg';
+import DropdownSelect from '../components/ui/DropdownSelect';
 
 function Goals({ goals, addGoal, deleteGoal }) {
   const [newTitle, setNewTitle] = useState('');
@@ -16,7 +18,7 @@ function Goals({ goals, addGoal, deleteGoal }) {
   const getCategoryColor = (cat) => {
     switch (cat) {
       case 'dsa':
-        return 'bg-violet-500/10 border-violet-500/20 text-violet-600 dark:text-violet-400';
+        return 'bg-themeAccent/10 border-themeAccent/20 text-themeAccent';
       case 'dev':
         return 'bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400';
       case 'ml':
@@ -61,16 +63,17 @@ function Goals({ goals, addGoal, deleteGoal }) {
 
             <div>
               <label className="block text-[9px] font-black uppercase tracking-widest text-themeText/60 mb-1.5">Category</label>
-              <select
+              <DropdownSelect
+                ariaLabel="Goal category"
                 value={newCategory}
-                onChange={(e) => setNewCategory(e.target.value)}
-                className="w-full bg-themeBg border border-themeBorder px-4 py-3 text-xs text-themeTextH focus:outline-none focus:border-themeAccent font-medium"
-              >
-                <option value="dsa">DSA (Data Structures & Algos)</option>
-                <option value="dev">Dev / System Design</option>
-                <option value="ml">Machine Learning</option>
-                <option value="custom">Custom Projects</option>
-              </select>
+                onValueChange={setNewCategory}
+                options={[
+                  { value: 'dsa', label: 'DSA (Data Structures & Algos)' },
+                  { value: 'dev', label: 'Dev / System Design' },
+                  { value: 'ml', label: 'Machine Learning' },
+                  { value: 'custom', label: 'Custom Projects' }
+                ]}
+              />
             </div>
 
             <div>
@@ -106,7 +109,15 @@ function Goals({ goals, addGoal, deleteGoal }) {
 
             <div className="space-y-3">
               {goals.length === 0 ? (
-                <p className="text-xs text-themeText/50 font-mono py-4 text-center">No active goals configured.</p>
+                <div className="openpeeps-empty-state">
+                  <div className="openpeeps-empty-art" aria-hidden="true">
+                    <img src={openPeepsSitting} alt="" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-themeTextH">A clear page is a good place to start.</p>
+                    <p className="mt-1 text-xs leading-relaxed text-themeText/70">Create one small daily commitment and build from there.</p>
+                  </div>
+                </div>
               ) : (
                 goals.map((g) => (
                   <div

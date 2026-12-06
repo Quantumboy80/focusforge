@@ -3,12 +3,12 @@ function Heatmap({ data = {} }) {
   const cols = 22;
   const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-  // Intensity color mapping using the shared coral and lavender accents
+  // Intensity color mapping using the shared mint and warm amber accents
   const colorMap = (percentage) => {
     if (!percentage || percentage === 0) return 'bg-themeBg border-themeBorder/40';
     if (percentage < 35) return 'bg-coral/20 border-coral/20 text-coral';
     if (percentage < 70) return 'bg-coral/50 border-coral/30 text-white';
-    return 'bg-themeAccent border-themeAccent text-white shadow-[0_0_12px_rgba(165,139,248,0.24)]';
+    return 'bg-themeAccent border-themeAccent text-white heatmap-high-intensity';
   };
 
   const getCellData = (rowIdx, colIdx) => {

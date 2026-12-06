@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BookOpen, Plus, Trash2, Send, Sparkles, FileText, CheckSquare, Code, Heading1, Heading2 } from 'lucide-react';
+import openPeepsCopilot from '../assets/openpeeps/peep-10.svg';
 
 const defaultNotes = [
   {
@@ -352,9 +353,17 @@ function Notebook() {
         <div className="lg:col-span-1 space-y-6">
           <div className="copilot-card bg-themeCard border border-themeBorder p-4 flex flex-col h-[480px]">
             <h3 className="text-xs font-black uppercase tracking-widest text-themeTextH border-b border-themeBorder pb-2 mb-3 flex items-center gap-2 justify-between">
-              <div className="flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-themeAccent" />
-                <span>AI Copilot</span>
+              <div className="flex items-center gap-2">
+                <span className="openpeeps-avatar" aria-hidden="true">
+                  <img src={openPeepsCopilot} alt="" />
+                </span>
+                <span>
+                  <span className="flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-themeAccent" />
+                    AI Copilot
+                  </span>
+                  <span className="mt-0.5 block text-[8px] font-normal tracking-normal text-themeText/50">YOUR STUDY COMPANION</span>
+                </span>
               </div>
               {isAiLoading && (
                 <span className="text-[9px] font-mono text-themeAccent uppercase animate-pulse">thinking...</span>
