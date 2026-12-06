@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Settings as SettingsIcon, LogOut, Volume2, Shield, User as UserIcon } from 'lucide-react';
+import Switch from '../components/ui/Switch';
 
 function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
   const [timezone, setTimezone] = useState(user?.timezone || 'Asia/Kolkata');
@@ -205,27 +206,17 @@ function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
             Alert Customization
           </h3>
 
-          <label className="flex items-center gap-3 cursor-pointer">
-            <input 
-              type="checkbox" 
-              checked={notify}
-              onChange={(e) => setNotify(e.target.checked)}
-              className="w-4 h-4 border-themeBorder text-themeAccent focus:ring-themeAccent rounded-none" 
-            />
-            <span className="text-xs font-bold text-themeText uppercase tracking-wider">Enable email digest reports</span>
-          </label>
+          <div className="settings-switch-row">
+            <span id="notify-setting-label" className="text-xs font-bold text-themeText uppercase tracking-wider">Enable email digest reports</span>
+            <Switch checked={notify} onCheckedChange={setNotify} aria-labelledby="notify-setting-label" />
+          </div>
 
-          <label className="flex items-center gap-3 cursor-pointer">
-            <input 
-              type="checkbox" 
-              checked={soundAlerts}
-              onChange={(e) => setSoundAlerts(e.target.checked)}
-              className="w-4 h-4 border-themeBorder text-themeAccent focus:ring-themeAccent rounded-none" 
-            />
-            <span className="text-xs font-bold text-themeText uppercase tracking-wider flex items-center gap-1.5">
+          <div className="settings-switch-row">
+            <span id="sound-setting-label" className="flex items-center gap-1.5 text-xs font-bold text-themeText uppercase tracking-wider">
               <Volume2 className="w-4 h-4" /> Enable Pomodoro tick completion sounds
             </span>
-          </label>
+            <Switch checked={soundAlerts} onCheckedChange={setSoundAlerts} aria-labelledby="sound-setting-label" />
+          </div>
         </div>
 
         <div className="flex gap-4 border-t border-themeBorder/60 pt-6">
