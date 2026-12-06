@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Play, Pause, RotateCcw } from 'lucide-react';
 
 function PomodoroTimer({ defaultMinutes = 25, activeTaskTitle, onComplete }) {
@@ -33,7 +33,7 @@ function PomodoroTimer({ defaultMinutes = 25, activeTaskTitle, onComplete }) {
   const strokeDashoffset = 565.48 - (565.48 * (totalSeconds - seconds)) / totalSeconds;
 
   return (
-    <div className="bg-themeCard border border-themeBorder rounded-none p-6 flex flex-col items-center max-w-sm w-full shadow-sm relative overflow-hidden transition-all duration-300">
+    <div className="pomodoro-card bg-themeCard border border-themeBorder rounded-none p-6 flex flex-col items-center max-w-sm w-full shadow-sm relative overflow-hidden transition-all duration-300">
       {activeTaskTitle && (
         <div className="text-center mb-4 z-10 w-full px-2 border-b border-themeBorder pb-3">
           <span className="text-[9px] text-themeAccent uppercase font-black tracking-widest block mb-1">Focusing On</span>
@@ -59,7 +59,7 @@ function PomodoroTimer({ defaultMinutes = 25, activeTaskTitle, onComplete }) {
             strokeWidth="6"
             strokeDasharray="565.48"
             strokeDashoffset={strokeDashoffset}
-            strokeLinecap="square"
+            strokeLinecap="round"
             style={{ transition: 'stroke-dashoffset 0.3s linear' }}
           />
         </svg>

@@ -1,6 +1,16 @@
 import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { motion } from 'framer-motion';
 import { Sparkles, ArrowRight, Target, Terminal, Sun, Moon } from 'lucide-react';
+
+// These are the only decorative images permitted in the intro. Place the four
+// user-supplied files in client/public/icons/intro using these filenames.
+const introIconAssets = [
+  { src: '/icons/intro/flame.png', label: 'Momentum' },
+  { src: '/icons/intro/alarm-clock.png', label: 'Focus time' },
+  { src: '/icons/intro/notebook.png', label: 'Capture ideas' },
+  { src: '/icons/intro/target.png', label: 'Stay on track' }
+];
 
 const GithubIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -33,6 +43,7 @@ function Home({ onLogin }) {
   const [isRegister, setIsRegister] = useState(false);
   const [loadingMsg, setLoadingMsg] = useState('');
   const [landingTheme, setLandingTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+  const [loadedIntroIcons, setLoadedIntroIcons] = useState([]);
   const heroRef = useRef(null);
 
   // Vercel/Static offline states
@@ -293,6 +304,39 @@ function Home({ onLogin }) {
             <p className="gsap-fade-in text-xs sm:text-sm text-themeText/70 leading-relaxed font-mono">
               Stop planning paralysis. Build a daily study plan, capture useful notes, and keep your learning on track with focused Pomodoro sessions.
             </p>
+
+            <div className="intro-icon-preloads" aria-hidden="true">
+              {introIconAssets.map((icon) => (
+                <img
+                  key={icon.src}
+                  src={icon.src}
+                  alt=""
+                  onLoad={() => setLoadedIntroIcons((current) => current.includes(icon.src) ? current : [...current, icon.src])}
+                />
+              ))}
+            </div>
+
+            {loadedIntroIcons.length > 0 && (
+              <motion.div
+                className="intro-icon-stage"
+                initial="hidden"
+                animate="visible"
+                variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
+                aria-label="FocusForge tools"
+              >
+                {introIconAssets.filter((icon) => loadedIntroIcons.includes(icon.src)).map((icon) => (
+                  <motion.figure
+                    key={icon.src}
+                    className="intro-icon-card"
+                    variants={{ hidden: { opacity: 0, y: 14, scale: 0.94 }, visible: { opacity: 1, y: 0, scale: 1 } }}
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                  >
+                    <img src={icon.src} alt={icon.label} />
+                    <figcaption>{icon.label}</figcaption>
+                  </motion.figure>
+                ))}
+              </motion.div>
+            )}
 
             {/* Interactive Blueprint Mock Widget */}
             <div className="gsap-fade-in border border-themeBorder bg-themeCard/50 p-5 font-mono space-y-4 hover:border-themeAccent transition-colors group">

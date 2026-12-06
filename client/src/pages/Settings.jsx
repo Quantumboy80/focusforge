@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Settings as SettingsIcon, LogOut, RefreshCw, Volume2, Shield, User as UserIcon } from 'lucide-react';
+import { useState } from 'react';
+import { Settings as SettingsIcon, LogOut, Volume2, Shield, User as UserIcon } from 'lucide-react';
 
 function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
   const [timezone, setTimezone] = useState(user?.timezone || 'Asia/Kolkata');
@@ -67,10 +67,10 @@ function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
       }
       
       // Update in local users list
-      let localUsers = [];
+      let localUsers;
       try {
         localUsers = JSON.parse(localStorage.getItem('focusforge_users') || '[]');
-      } catch (e) {
+      } catch {
         localUsers = [];
       }
       const idx = localUsers.findIndex(u => u.id === user.id || u._id === user.id);
@@ -98,7 +98,7 @@ function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn max-w-2xl">
+    <div className="page-shell page-settings space-y-7 animate-fadeIn max-w-3xl">
       {/* Header Banner */}
       <div className="border-b border-themeBorder pb-6">
         <h2 className="text-3xl font-black text-themeTextH uppercase tracking-tighter">

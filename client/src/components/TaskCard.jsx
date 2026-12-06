@@ -1,9 +1,14 @@
-import React from 'react';
+import { motion } from 'framer-motion';
 import { Check, Play } from 'lucide-react';
 
 function TaskCard({ task, onToggle, onStartTimer }) {
   return (
-    <div
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={!task.done ? { y: -2 } : undefined}
+      transition={{ duration: 0.18, ease: 'easeOut' }}
       className={`group relative flex items-center justify-between p-4 border transition-all duration-300 ${
         task.done
           ? 'bg-themeBg/50 border-themeBorder/40 text-themeText/40'
@@ -14,6 +19,7 @@ function TaskCard({ task, onToggle, onStartTimer }) {
         {/* Checkbox Trigger */}
         <button
           onClick={() => onToggle && onToggle(task.id, !task.done)}
+          aria-label={`${task.done ? 'Mark incomplete' : 'Mark complete'}: ${task.title}`}
           className={`w-6 h-6 border flex items-center justify-center transition-all ${
             task.done
               ? 'bg-themeAccent border-themeAccent text-white'
@@ -44,13 +50,14 @@ function TaskCard({ task, onToggle, onStartTimer }) {
       {!task.done && (
         <button
           onClick={() => onStartTimer && onStartTimer(task)}
+          aria-label={`Start focus timer for ${task.title}`}
           className="z-10 flex items-center gap-1 bg-themeAccent/10 border border-themeAccent/20 hover:bg-themeAccent text-themeText hover:text-white text-[10px] font-black uppercase tracking-widest px-3.5 py-2 transition-all duration-200"
         >
           <Play className="w-3 h-3 fill-current" />
           Focus
         </button>
       )}
-    </div>
+    </motion.div>
   );
 }
 

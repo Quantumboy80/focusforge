@@ -186,7 +186,7 @@ function Notebook() {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="page-shell page-notebook space-y-7 animate-fadeIn">
       {/* Header */}
       <div className="border-b border-themeBorder pb-6 flex items-center justify-between">
         <div>
@@ -272,7 +272,7 @@ function Notebook() {
         {/* Notebook editor */}
         <div className="lg:col-span-2 space-y-6">
           {activeNote && (
-            <div className="bg-themeCard border border-themeBorder p-6 space-y-4">
+            <div className="notebook-editor-card bg-themeCard border border-themeBorder p-6 space-y-4">
               <input
                 type="text"
                 value={activeNote.title}
@@ -350,7 +350,7 @@ function Notebook() {
 
         {/* AI Study Copilot Sidebar */}
         <div className="lg:col-span-1 space-y-6">
-          <div className="bg-themeCard border border-themeBorder p-4 flex flex-col h-[480px]">
+          <div className="copilot-card bg-themeCard border border-themeBorder p-4 flex flex-col h-[480px]">
             <h3 className="text-xs font-black uppercase tracking-widest text-themeTextH border-b border-themeBorder pb-2 mb-3 flex items-center gap-2 justify-between">
               <div className="flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-themeAccent" />

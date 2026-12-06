@@ -1,4 +1,3 @@
-import React from 'react';
 import { 
   BarChart, 
   Bar, 
@@ -11,13 +10,14 @@ import {
   Pie, 
   Cell 
 } from 'recharts';
-import { BarChart3, Clock, CheckSquare, Award, Trash2 } from 'lucide-react';
+import { BarChart3, Clock, CheckSquare, Target } from 'lucide-react';
 
 function Progress({ sessions = [], goals = [] }) {
   // 1. Calculate stats
   const totalMins = sessions.reduce((acc, curr) => acc + curr.durationMins, 0);
   const avgSessionMins = sessions.length > 0 ? Math.round(totalMins / sessions.length) : 0;
   const totalHours = (totalMins / 60).toFixed(1);
+  const activeGoals = goals.filter((goal) => goal.isActive !== false).length;
 
   // 2. Prepare Category breakdown data (Pie Chart)
   const categoryDataMap = {};
@@ -30,7 +30,7 @@ function Progress({ sessions = [], goals = [] }) {
     value: categoryDataMap[cat]
   }));
 
-  const COLORS = ['#ff6b00', '#3b82f6', '#10b981', '#a855f7'];
+  const COLORS = ['#a58bf8', '#ff8978', '#69c7bf', '#efc66c'];
 
   // 3. Prepare Daily breakdown data (Bar Chart)
   const dailyDataMap = {};
@@ -52,7 +52,7 @@ function Progress({ sessions = [], goals = [] }) {
   const barData = Object.values(dailyDataMap);
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="page-shell page-progress space-y-7 animate-fadeIn">
       {/* Header Banner */}
       <div className="border-b border-themeBorder pb-6">
         <h2 className="text-3xl font-black text-themeTextH uppercase tracking-tighter">
@@ -87,11 +87,12 @@ function Progress({ sessions = [], goals = [] }) {
 
         <div className="bg-themeCard border border-themeBorder rounded-none p-6 flex items-center gap-4">
           <div className="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
-            <Award className="w-6 h-6" />
+            <Target className="w-6 h-6" />
           </div>
           <div>
             <h4 className="text-[10px] text-themeText/50 font-bold uppercase tracking-wider">Average Focus Block</h4>
             <p className="text-2xl font-black text-themeTextH font-mono mt-0.5">{avgSessionMins} Mins</p>
+            <p className="mt-1 text-[10px] text-themeText/45">{activeGoals} active goals</p>
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Dashboard from './pages/Dashboard';
 import Goals from './pages/Goals';
@@ -6,21 +6,22 @@ import Session from './pages/Session';
 import Progress from './pages/Progress';
 import Settings from './pages/Settings';
 import Home from './pages/Home';
-import Neko from './components/Neko';
 import Notebook from './pages/Notebook';
 import { io } from 'socket.io-client';
-import { 
-  Sun, 
-  Moon, 
-  Flame, 
-  Snowflake, 
-  LayoutDashboard, 
-  Target, 
-  Hourglass, 
-  BarChart3, 
+import {
+  Sun,
+  Moon,
+  Flame,
+  Snowflake,
+  LayoutDashboard,
+  Target,
+  Hourglass,
+  BarChart3,
   Settings as SettingsIcon,
+  BookOpen,
   Sparkles,
-  BookOpen
+  ChevronRight,
+  CircleHelp
 } from 'lucide-react';
 
 const defaultGoals = [
@@ -39,6 +40,15 @@ const defaultSessions = [
   { id: 's1', title: 'Review System Design Rate Limiting', topic: 'dev', durationMins: 30, timestamp: new Date(Date.now() - 86400000).toISOString() },
   { id: 's2', title: 'Solved 3 LeetCode Graph Problems', topic: 'dsa', durationMins: 60, timestamp: new Date(Date.now() - 172800000).toISOString() },
   { id: 's3', title: 'Setup GSoC git hooks', topic: 'custom', durationMins: 45, timestamp: new Date(Date.now() - 259200000).toISOString() }
+];
+
+const pages = [
+  { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
+  { id: 'goals', label: 'Goals', icon: Target },
+  { id: 'session', label: 'Focus session', icon: Hourglass },
+  { id: 'notebook', label: 'Notebook', icon: BookOpen },
+  { id: 'progress', label: 'Progress', icon: BarChart3 },
+  { id: 'settings', label: 'Settings', icon: SettingsIcon }
 ];
 
 function App() {
@@ -134,7 +144,7 @@ function App() {
     setUser(null);
   };
 
-  // Unified Functional States
+  // Unified functional states
   const [goals, setGoals] = useState(() => {
     const saved = localStorage.getItem('goals');
     return saved ? JSON.parse(saved) : defaultGoals;
@@ -181,7 +191,7 @@ function App() {
     localStorage.setItem('freezes', freezes.toString());
   }, [freezes]);
 
-  // Handle Theme Classes
+  // Handle theme classes
   useEffect(() => {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -231,7 +241,7 @@ function App() {
       timestamp: new Date().toISOString()
     };
     setSessions(prev => [newSession, ...prev]);
-    
+
     // Increment streak on new session log
     setStreak(prev => prev + 1);
 
@@ -295,138 +305,146 @@ function App() {
     }
   };
 
+  const activePage = pages.find(page => page.id === currentPage) || pages[0];
+  const firstName = user.name?.trim().split(/\s+/)[0] || 'there';
+
   return (
-    <div className="min-h-screen bg-themeBg text-themeText flex flex-col font-sans relative tech-grid transition-all duration-300">
-      
-      {/* Outer border container wrapping the application (ChainGPT Labs look) */}
-      <div className="flex-1 flex flex-col border-x border-themeBorder max-w-7xl w-full mx-auto bg-themeBg/90 shadow-2xl relative z-10">
-        
-        {/* Navigation Header */}
-        <header className="border-b border-themeBorder bg-themeCard/90 backdrop-blur sticky top-0 z-40 transition-all">
-          <div className="px-6 h-20 flex items-center justify-between">
+    <div className="app-shell min-h-screen bg-themeBg text-themeText">
+      <div className="app-frame mx-auto min-h-screen lg:grid lg:grid-cols-[252px_minmax(0,1fr)]">
+        <aside className="app-sidebar hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:flex-col">
+          <div className="px-6 pt-7 pb-8">
             <div className="flex items-center gap-3">
-              <span className="text-2xl font-black bg-gradient-to-r from-themeAccent to-amber-500 bg-clip-text text-transparent tracking-tighter uppercase select-none">
-                FocusForge
-              </span>
-              <div className="hidden xl:block h-6 w-[1px] bg-themeBorder" />
-              <span className="hidden xl:inline text-[10px] font-mono tracking-widest text-themeText/60 uppercase">
-                Consistency Engine
-              </span>
-              <div className="hidden md:block h-6 w-[1px] bg-themeBorder" />
-              <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-500 font-bold uppercase select-none whitespace-nowrap">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Active: {activeUsersCount}</span>
+              <div className="brand-mark flex h-10 w-10 items-center justify-center rounded-2xl">
+                <Sparkles className="h-5 w-5" />
               </div>
-            </div>
-
-            {/* Navigation tabs */}
-            <nav className="hidden lg:flex space-x-0 border border-themeBorder p-0 bg-themeBg">
-              {[
-                { id: 'dashboard', icon: LayoutDashboard },
-                { id: 'goals', icon: Target },
-                { id: 'session', icon: Hourglass },
-                { id: 'notebook', icon: BookOpen },
-                { id: 'progress', icon: BarChart3 },
-                { id: 'settings', icon: SettingsIcon }
-              ].map((tab) => {
-                const isActive = currentPage === tab.id;
-                const Icon = tab.icon;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setCurrentPage(tab.id)}
-                    className={`relative px-3.5 xl:px-5 py-3 text-[10px] xl:text-xs font-bold uppercase tracking-wider xl:tracking-widest transition-all duration-300 flex items-center gap-1.5 xl:gap-2 border-r border-themeBorder last:border-r-0 ${
-                      isActive 
-                        ? 'bg-themeAccent text-white' 
-                        : 'text-themeText hover:text-themeTextH hover:bg-themeCard/80'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-                    <span>{tab.id}</span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className="flex items-center gap-4">
-              {/* Light/Dark Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="p-2.5 rounded-none border border-themeBorder hover:border-themeAccent text-themeText hover:text-themeTextH transition-all"
-                title="Toggle Theme"
-              >
-                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-
-              {/* Profile Details */}
-              <div className="flex items-center gap-3">
-                <div className="text-right hidden sm:block">
-                  <p className="text-xs font-black text-themeTextH uppercase tracking-wider">{user.name}</p>
-                  <div className="flex items-center gap-1 text-[9px] text-themeAccent font-mono justify-end font-bold uppercase">
-                    <Flame className="w-3 h-3 fill-current" />
-                    <span>Streak: {streak}d</span>
-                  </div>
-                </div>
-                <img
-                  src={user.avatarUrl}
-                  alt="Avatar"
-                  className="w-10 h-10 border border-themeBorder object-cover"
-                />
+              <div>
+                <p className="font-display text-lg font-extrabold tracking-tight text-themeTextH">FocusForge</p>
+                <p className="text-[10px] font-semibold tracking-[0.16em] text-themeText/50 uppercase">Make room for focus</p>
               </div>
             </div>
           </div>
 
-          {/* Mobile Navigation Bar */}
-          <div className="lg:hidden flex border-t border-themeBorder bg-themeCard">
-            {[
-              { id: 'dashboard', icon: LayoutDashboard },
-              { id: 'goals', icon: Target },
-              { id: 'session', icon: Hourglass },
-              { id: 'notebook', icon: BookOpen },
-              { id: 'progress', icon: BarChart3 },
-              { id: 'settings', icon: SettingsIcon }
-            ].map((tab) => {
-              const isActive = currentPage === tab.id;
-              const Icon = tab.icon;
+          <div className="px-4 pb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-themeText/40">Workspace</div>
+          <nav className="space-y-1 px-3" aria-label="Primary navigation">
+            {pages.map(({ id, label, icon: Icon }) => {
+              const isActive = currentPage === id;
               return (
                 <button
-                  key={tab.id}
-                  onClick={() => setCurrentPage(tab.id)}
-                  className={`flex-1 py-3 text-[10px] font-bold uppercase tracking-wider flex flex-col items-center gap-1 transition-all border-r border-themeBorder last:border-r-0 ${
-                    isActive ? 'bg-themeAccent text-white' : 'text-themeText'
-                  }`}
+                  key={id}
+                  onClick={() => setCurrentPage(id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`app-nav-item group flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-semibold transition-all ${isActive ? 'is-active' : ''}`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="h-[18px] w-[18px] shrink-0" />
+                  <span className="flex-1">{label}</span>
+                  {isActive && <ChevronRight className="h-4 w-4 opacity-60" />}
                 </button>
               );
             })}
+          </nav>
+
+          <div className="mt-auto px-4 pb-5">
+            <div className="streak-panel rounded-2xl p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-coral/10 text-coral">
+                  <Flame className="h-[18px] w-[18px] fill-current" />
+                </div>
+                <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-semibold text-themeText/60">{freezes} freezes</span>
+              </div>
+              <p className="mt-3 text-xs font-semibold text-themeText/60">Your current streak</p>
+              <div className="mt-0.5 flex items-baseline gap-1.5">
+                <span className="font-display text-3xl font-bold tracking-tight text-themeTextH">{streak}</span>
+                <span className="text-xs text-themeText/50">days in a row</span>
+              </div>
+              <div className="mt-3 flex items-center gap-1 text-[10px] font-semibold text-themeText/45">
+                <Snowflake className="h-3.5 w-3.5 text-sky-400" />
+                Keep a little momentum for tomorrow.
+              </div>
+            </div>
+
+            <div className="mt-4 flex items-center gap-3 rounded-xl px-2 py-2">
+              {user.avatarUrl ? (
+                <img src={user.avatarUrl} alt="" className="h-9 w-9 rounded-full border border-themeBorder object-cover" />
+              ) : (
+                <div className="avatar-fallback flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold">{firstName.slice(0, 1).toUpperCase()}</div>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-themeTextH">{user.name}</p>
+                <p className="truncate text-[11px] text-themeText/50">{user.email}</p>
+              </div>
+              <CircleHelp className="h-4 w-4 shrink-0 text-themeText/35" aria-hidden="true" />
+            </div>
           </div>
-        </header>
+        </aside>
 
-        {/* Main Content Area */}
-        <main className="flex-1 px-6 py-8 relative">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentPage}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="w-full h-full"
-            >
-              {renderPage()}
-            </motion.div>
-          </AnimatePresence>
-        </main>
+        <div className="app-main min-w-0">
+          <header className="app-topbar sticky top-0 z-40 flex h-[76px] items-center justify-between px-4 sm:px-6 lg:px-10">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="brand-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-xl lg:hidden"><Sparkles className="h-[18px] w-[18px]" /></div>
+              <div className="min-w-0">
+                <p className="hidden text-[10px] font-bold uppercase tracking-[0.2em] text-themeText/45 lg:block">FocusForge / {activePage.label}</p>
+                <h1 className="truncate font-display text-base font-bold text-themeTextH sm:text-lg">{currentPage === 'dashboard' ? `Good to see you, ${firstName}` : activePage.label}</h1>
+              </div>
+              <span className="presence-chip hidden items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold sm:inline-flex">
+                <span className="presence-dot h-1.5 w-1.5 rounded-full" />
+                {activeUsersCount} focusing now
+              </span>
+            </div>
 
-        {/* Footer */}
-        <footer className="border-t border-themeBorder bg-themeCard py-6 text-center text-[10px] text-themeText/50 font-bold uppercase tracking-widest font-mono">
-          <p>&copy; {new Date().getFullYear()} FocusForge &bull; Elevate your study discipline.</p>
-        </footer>
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="topbar-streak flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold sm:hidden">
+                <Flame className="h-4 w-4 text-coral" />{streak}
+              </div>
+              <button
+                onClick={toggleTheme}
+                className="theme-toggle flex h-10 w-10 items-center justify-center rounded-xl border border-themeBorder text-themeText/65 transition-colors hover:text-themeTextH"
+                title="Toggle theme"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+              </button>
+              {user.avatarUrl && <img src={user.avatarUrl} alt="Profile" className="h-9 w-9 rounded-full border border-themeBorder object-cover lg:hidden" />}
+            </div>
+          </header>
 
-        {/* Neko Cursor Follower */}
-        <Neko />
+          <main className="app-content px-4 py-6 pb-28 sm:px-6 lg:px-10 lg:py-9">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentPage}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+                className="mx-auto w-full max-w-[1440px]"
+              >
+                {renderPage()}
+              </motion.div>
+            </AnimatePresence>
+          </main>
+
+          <footer className="app-footer hidden px-10 py-5 text-center text-[11px] lg:block">
+            &copy; {new Date().getFullYear()} FocusForge <span className="mx-2 opacity-30">/</span> Make room for the work that matters.
+          </footer>
+        </div>
       </div>
+
+      <nav className="mobile-nav fixed inset-x-3 bottom-3 z-50 grid grid-cols-6 gap-1 rounded-2xl border p-2 lg:hidden" aria-label="Mobile navigation">
+        {pages.map(({ id, label, icon: Icon }) => {
+          const isActive = currentPage === id;
+          return (
+            <button
+              key={id}
+              onClick={() => setCurrentPage(id)}
+              aria-current={isActive ? 'page' : undefined}
+              aria-label={label}
+              className={`mobile-nav-item flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[9px] font-semibold transition-all ${isActive ? 'is-active' : ''}`}
+            >
+              <Icon className="h-[17px] w-[17px]" />
+              <span className="max-w-full truncate">{label === 'Focus session' ? 'Focus' : label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }

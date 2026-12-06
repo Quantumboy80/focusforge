@@ -15,7 +15,11 @@ export default {
         themeTextH: 'var(--text-h)',
         themeAccent: 'var(--accent)',
         themeAccentHover: 'var(--accent-hover)',
-      }
+        coral: 'var(--coral)',
+      },
+      fontFamily: {
+        display: ['Manrope', 'sans-serif'],
+      },
     },
   },
   plugins: [],
