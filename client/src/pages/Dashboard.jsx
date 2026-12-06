@@ -91,7 +91,7 @@ function Dashboard({
   ];
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="page-shell page-dashboard space-y-7 animate-fadeIn">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-themeBorder pb-6">
         <div>
           <h2 className="text-3xl font-black text-themeTextH uppercase tracking-tighter">Dashboard</h2>
@@ -104,7 +104,7 @@ function Dashboard({
         </div>
       </div>
 
-      <section aria-labelledby="daily-focus-heading" className="bg-themeCard border border-themeBorder p-6 shadow-sm">
+      <section aria-labelledby="daily-focus-heading" className="dashboard-overview bg-themeCard border border-themeBorder p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
           <div>
             <p className="text-[10px] text-themeAccent uppercase font-black tracking-widest mb-1">{todayLabel}</p>
@@ -145,7 +145,7 @@ function Dashboard({
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         <div className="lg:col-span-2 space-y-8">
-          <section aria-labelledby="today-plan-heading" className="bg-themeCard border border-themeBorder p-6 shadow-sm">
+          <section aria-labelledby="today-plan-heading" className="page-panel bg-themeCard border border-themeBorder p-6 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-themeBorder pb-3">
               <h3 id="today-plan-heading" className="text-sm font-black text-themeTextH uppercase tracking-wider flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-themeAccent" /> Today's plan

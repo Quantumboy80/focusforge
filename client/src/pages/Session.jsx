@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import PomodoroTimer from '../components/PomodoroTimer';
 import { Hourglass, CheckCircle2, ListFilter, AlertCircle } from 'lucide-react';
 
@@ -31,7 +31,7 @@ function Session({ tasks, addStudySession }) {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="page-shell page-session space-y-7 animate-fadeIn">
       {/* Header Banner */}
       <div className="border-b border-themeBorder pb-6">
         <h2 className="text-3xl font-black text-themeTextH uppercase tracking-tighter">
@@ -51,7 +51,7 @@ function Session({ tasks, addStudySession }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* Left pane: Active Pomodoro workstation */}
-        <div className="bg-themeCard border border-themeBorder rounded-none p-6 shadow-sm flex flex-col items-center">
+        <div className="session-timer-card bg-themeCard border border-themeBorder rounded-none p-6 shadow-sm flex flex-col items-center">
           <h3 className="w-full text-sm font-black text-themeTextH mb-6 flex items-center gap-2 uppercase tracking-wider border-b border-themeBorder pb-3">
             <Hourglass className="w-4 h-4 text-themeAccent" />
             <span>Interactive Timer</span>
@@ -103,7 +103,7 @@ function Session({ tasks, addStudySession }) {
         </div>
 
         {/* Right pane: Fast Session Logger */}
-        <div className="bg-themeCard border border-themeBorder rounded-none p-6 shadow-sm">
+        <div className="session-log-card bg-themeCard border border-themeBorder rounded-none p-6 shadow-sm">
           <h3 className="text-sm font-black text-themeTextH mb-6 flex items-center gap-2 uppercase tracking-wider border-b border-themeBorder pb-3">
             <CheckCircle2 className="w-4.5 h-4.5 text-themeAccent" />
             <span>Manual Session Logger</span>

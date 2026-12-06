@@ -1,7 +1,16 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { Sparkles, ArrowRight, Zap, Target, Flame, Terminal, Sun, Moon } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Sparkles, ArrowRight, Target, Terminal, Sun, Moon } from 'lucide-react';
+
+// These are the only decorative images permitted in the intro. Place the four
+// user-supplied files in client/public/icons/intro using these filenames.
+const introIconAssets = [
+  { src: '/icons/intro/flame.png', label: 'Momentum' },
+  { src: '/icons/intro/alarm-clock.png', label: 'Focus time' },
+  { src: '/icons/intro/notebook.png', label: 'Capture ideas' },
+  { src: '/icons/intro/target.png', label: 'Stay on track' }
+];
 
 const GithubIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -34,6 +43,7 @@ function Home({ onLogin }) {
   const [isRegister, setIsRegister] = useState(false);
   const [loadingMsg, setLoadingMsg] = useState('');
   const [landingTheme, setLandingTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+  const [loadedIntroIcons, setLoadedIntroIcons] = useState([]);
   const heroRef = useRef(null);
 
   // Vercel/Static offline states
@@ -133,10 +143,10 @@ function Home({ onLogin }) {
     setShowSandboxModal(false);
 
     // Save user to localStorage database
-    let localUsers = [];
+    let localUsers;
     try {
       localUsers = JSON.parse(localStorage.getItem('focusforge_users') || '[]');
-    } catch (err) {
+    } catch {
       localUsers = [];
     }
 
@@ -197,10 +207,10 @@ function Home({ onLogin }) {
       console.warn('Backend server unreachable, falling back to client-side localStorage auth:', err.message);
       
       // Simulate database using localStorage
-      let localUsers = [];
+      let localUsers;
       try {
         localUsers = JSON.parse(localStorage.getItem('focusforge_users') || '[]');
-      } catch (e) {
+      } catch {
         localUsers = [];
       }
 
@@ -292,8 +302,41 @@ function Home({ onLogin }) {
             </h1>
 
             <p className="gsap-fade-in text-xs sm:text-sm text-themeText/70 leading-relaxed font-mono">
-              Stop planning-paralysis. Leverage Claude AI to draft daily blueprints, launch sandboxed Notion embeds, and log interactive Pomodoro cycles.
+              Stop planning paralysis. Build a daily study plan, capture useful notes, and keep your learning on track with focused Pomodoro sessions.
             </p>
+
+            <div className="intro-icon-preloads" aria-hidden="true">
+              {introIconAssets.map((icon) => (
+                <img
+                  key={icon.src}
+                  src={icon.src}
+                  alt=""
+                  onLoad={() => setLoadedIntroIcons((current) => current.includes(icon.src) ? current : [...current, icon.src])}
+                />
+              ))}
+            </div>
+
+            {loadedIntroIcons.length > 0 && (
+              <motion.div
+                className="intro-icon-stage"
+                initial="hidden"
+                animate="visible"
+                variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
+                aria-label="FocusForge tools"
+              >
+                {introIconAssets.filter((icon) => loadedIntroIcons.includes(icon.src)).map((icon) => (
+                  <motion.figure
+                    key={icon.src}
+                    className="intro-icon-card"
+                    variants={{ hidden: { opacity: 0, y: 14, scale: 0.94 }, visible: { opacity: 1, y: 0, scale: 1 } }}
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                  >
+                    <img src={icon.src} alt={icon.label} />
+                    <figcaption>{icon.label}</figcaption>
+                  </motion.figure>
+                ))}
+              </motion.div>
+            )}
 
             {/* Interactive Blueprint Mock Widget */}
             <div className="gsap-fade-in border border-themeBorder bg-themeCard/50 p-5 font-mono space-y-4 hover:border-themeAccent transition-colors group">
@@ -337,17 +380,7 @@ function Home({ onLogin }) {
             </div>
 
             {/* Quick Features List */}
-            <div className="gsap-fade-in grid grid-cols-2 gap-6 pt-4">
-              <div className="flex gap-3 items-start">
-                <div className="p-2 border border-themeBorder bg-themeCard/60 text-themeAccent flex-shrink-0">
-                  <Zap className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-[11px] font-black uppercase text-themeTextH font-mono">Notion Board</h4>
-                  <p className="text-[10px] text-themeText/60">Embed Figma, Drive, Replit, or CodePen cards inline.</p>
-                </div>
-              </div>
-
+            <div className="gsap-fade-in grid grid-cols-1 gap-6 pt-4">
               <div className="flex gap-3 items-start">
                 <div className="p-2 border border-themeBorder bg-themeCard/60 text-themeAccent flex-shrink-0">
                   <Target className="w-4 h-4" />

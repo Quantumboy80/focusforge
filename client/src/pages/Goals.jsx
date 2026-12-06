@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Target, Award, Plus, Trash2 } from 'lucide-react';
 
 function Goals({ goals, addGoal, deleteGoal }) {
@@ -27,7 +27,7 @@ function Goals({ goals, addGoal, deleteGoal }) {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="page-shell page-goals space-y-7 animate-fadeIn">
       {/* Header Banner */}
       <div className="border-b border-themeBorder pb-6">
         <h2 className="text-3xl font-black text-themeTextH uppercase tracking-tighter">
@@ -40,7 +40,7 @@ function Goals({ goals, addGoal, deleteGoal }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         {/* Add Goal Panel */}
-        <div className="bg-themeCard border border-themeBorder rounded-none p-6 h-fit shadow-sm">
+        <div className="goal-create-card bg-themeCard border border-themeBorder rounded-none p-6 h-fit shadow-sm">
           <h3 className="text-sm font-black text-themeTextH mb-4 flex items-center gap-2 uppercase tracking-wider border-b border-themeBorder pb-3">
             <Target className="w-4 h-4 text-themeAccent" />
             <span>Forge New Goal</span>

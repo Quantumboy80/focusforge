@@ -1,16 +1,14 @@
-import React from 'react';
-
 function Heatmap({ data = {} }) {
   const rows = 7;
   const cols = 22;
   const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-  // Intensity color mapping using orange highlights
+  // Intensity color mapping using the shared coral and lavender accents
   const colorMap = (percentage) => {
     if (!percentage || percentage === 0) return 'bg-themeBg border-themeBorder/40';
-    if (percentage < 35) return 'bg-orange-500/20 border-orange-500/20 text-orange-600';
-    if (percentage < 70) return 'bg-orange-500/50 border-orange-500/30 text-orange-300';
-    return 'bg-themeAccent border-orange-600 text-white shadow-[0_0_8px_rgba(255,107,0,0.25)]';
+    if (percentage < 35) return 'bg-coral/20 border-coral/20 text-coral';
+    if (percentage < 70) return 'bg-coral/50 border-coral/30 text-white';
+    return 'bg-themeAccent border-themeAccent text-white shadow-[0_0_12px_rgba(165,139,248,0.24)]';
   };
 
   const getCellData = (rowIdx, colIdx) => {
@@ -34,9 +32,9 @@ function Heatmap({ data = {} }) {
         <div className="flex items-center gap-1.5 text-[9px] text-themeText/60 font-bold uppercase font-mono">
           <span>Less</span>
           <div className="w-2.5 h-2.5 bg-themeBg border border-themeBorder/40" />
-          <div className="w-2.5 h-2.5 bg-orange-500/20 border border-orange-500/20" />
-          <div className="w-2.5 h-2.5 bg-orange-500/50 border border-orange-500/30" />
-          <div className="w-2.5 h-2.5 bg-themeAccent border border-orange-600" />
+          <div className="w-2.5 h-2.5 bg-coral/20 border border-coral/20 rounded-sm" />
+          <div className="w-2.5 h-2.5 bg-coral/50 border border-coral/30 rounded-sm" />
+          <div className="w-2.5 h-2.5 bg-themeAccent border border-themeAccent rounded-sm" />
           <span>More</span>
         </div>
       </div>
