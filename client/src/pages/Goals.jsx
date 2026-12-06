@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Target, Award, Plus, Trash2 } from 'lucide-react';
 import openPeepsSitting from '../assets/openpeeps/peep-sitting-10.svg';
+import DropdownSelect from '../components/ui/DropdownSelect';
 
 function Goals({ goals, addGoal, deleteGoal }) {
   const [newTitle, setNewTitle] = useState('');
@@ -62,16 +63,17 @@ function Goals({ goals, addGoal, deleteGoal }) {
 
             <div>
               <label className="block text-[9px] font-black uppercase tracking-widest text-themeText/60 mb-1.5">Category</label>
-              <select
+              <DropdownSelect
+                ariaLabel="Goal category"
                 value={newCategory}
-                onChange={(e) => setNewCategory(e.target.value)}
-                className="w-full bg-themeBg border border-themeBorder px-4 py-3 text-xs text-themeTextH focus:outline-none focus:border-themeAccent font-medium"
-              >
-                <option value="dsa">DSA (Data Structures & Algos)</option>
-                <option value="dev">Dev / System Design</option>
-                <option value="ml">Machine Learning</option>
-                <option value="custom">Custom Projects</option>
-              </select>
+                onValueChange={setNewCategory}
+                options={[
+                  { value: 'dsa', label: 'DSA (Data Structures & Algos)' },
+                  { value: 'dev', label: 'Dev / System Design' },
+                  { value: 'ml', label: 'Machine Learning' },
+                  { value: 'custom', label: 'Custom Projects' }
+                ]}
+              />
             </div>
 
             <div>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import PomodoroTimer from '../components/PomodoroTimer';
 import { Hourglass, CheckCircle2, ListFilter, AlertCircle } from 'lucide-react';
+import DropdownSelect from '../components/ui/DropdownSelect';
 
 function Session({ tasks, addStudySession }) {
   const [selectedTask, setSelectedTask] = useState('');
@@ -11,6 +12,10 @@ function Session({ tasks, addStudySession }) {
   const [logSuccess, setLogSuccess] = useState(false);
 
   const incompleteTasks = tasks.filter(t => !t.done);
+  const taskOptions = [
+    { value: '', label: '-- Self-Guided Focus --' },
+    ...incompleteTasks.map(t => ({ key: t.id, value: t.title, label: `${t.title} (${t.mins}m)` }))
+  ];
 
   const handleTimerComplete = () => {
     const title = selectedTask || 'Self-Guided Study';
@@ -63,35 +68,22 @@ function Session({ tasks, addStudySession }) {
               <label className="block text-[9px] font-black uppercase tracking-widest text-themeText/60 mb-1.5 flex items-center gap-1">
                 <ListFilter className="w-3 h-3" /> Select Target Task
               </label>
-              <select
+              <DropdownSelect
+                ariaLabel="Select target task"
                 value={selectedTask}
-                onChange={(e) => setSelectedTask(e.target.value)}
-                className="w-full bg-themeBg border border-themeBorder px-4 py-3 text-xs text-themeTextH focus:outline-none focus:border-themeAccent font-medium"
-              >
-                <option value="">-- Self-Guided Focus --</option>
-                {incompleteTasks.map(t => (
-                  <option key={t.id} value={t.title}>{t.title} ({t.mins}m)</option>
-                ))}
-              </select>
+                onValueChange={setSelectedTask}
+                options={taskOptions}
+              />
             </div>
 
             <div>
               <label className="block text-[9px] font-black uppercase tracking-widest text-themeText/60 mb-1.5">Timer Blocks (Minutes)</label>
-              <div className="grid grid-cols-4 gap-2">
-                {[15, 25, 45, 60].map(m => (
-                  <button
-                    key={m}
-                    onClick={() => setCustomMins(m)}
-                    className={`py-2 text-xs font-bold uppercase tracking-wider border ${
-                      customMins === m
-                        ? 'bg-themeAccent border-themeAccent text-white'
-                        : 'border-themeBorder bg-themeBg hover:border-themeAccent text-themeText'
-                    }`}
-                  >
-                    {m}m
-                  </button>
-                ))}
-              </div>
+              <DropdownSelect
+                ariaLabel="Timer block duration"
+                value={customMins}
+                onValueChange={setCustomMins}
+                options={[15, 25, 45, 60].map((minutes) => ({ value: minutes, label: `${minutes} minutes` }))}
+              />
             </div>
           </div>
 
@@ -125,16 +117,17 @@ function Session({ tasks, addStudySession }) {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-[9px] font-black uppercase tracking-widest text-themeText/60 mb-1.5">Category</label>
-                <select
+                <DropdownSelect
+                  ariaLabel="Session category"
                   value={manualTopic}
-                  onChange={(e) => setManualTopic(e.target.value)}
-                  className="w-full bg-themeBg border border-themeBorder px-4 py-3 text-xs text-themeTextH focus:outline-none focus:border-themeAccent font-medium"
-                >
-                  <option value="dsa">DSA</option>
-                  <option value="dev">Dev</option>
-                  <option value="ml">Machine Learning</option>
-                  <option value="custom">Custom Project</option>
-                </select>
+                  onValueChange={setManualTopic}
+                  options={[
+                    { value: 'dsa', label: 'DSA' },
+                    { value: 'dev', label: 'Dev' },
+                    { value: 'ml', label: 'Machine Learning' },
+                    { value: 'custom', label: 'Custom Project' }
+                  ]}
+                />
               </div>
 
               <div>

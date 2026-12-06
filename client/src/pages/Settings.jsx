@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Settings as SettingsIcon, LogOut, Volume2, Shield, User as UserIcon } from 'lucide-react';
 import Switch from '../components/ui/Switch';
+import DropdownSelect from '../components/ui/DropdownSelect';
 
 function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
   const [timezone, setTimezone] = useState(user?.timezone || 'Asia/Kolkata');
@@ -190,15 +191,17 @@ function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
           <p className="text-[10px] text-themeText/50 font-bold uppercase mt-2">
             Evaluates consistency streak resets at local midnight
           </p>
-          <select 
+          <DropdownSelect
+            ariaLabel="Study timezone"
             value={timezone}
-            onChange={(e) => setTimezone(e.target.value)}
-            className="mt-3 w-full bg-themeBg border border-themeBorder px-4 py-3 text-xs text-themeTextH focus:outline-none focus:border-themeAccent font-medium"
-          >
-            <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
-            <option value="UTC">Coordinated Universal Time (UTC)</option>
-            <option value="America/New_York">America/New_York (EST/EDT)</option>
-          </select>
+            onValueChange={setTimezone}
+            className="mt-3"
+            options={[
+              { value: 'Asia/Kolkata', label: 'Asia/Kolkata (IST)' },
+              { value: 'UTC', label: 'Coordinated Universal Time (UTC)' },
+              { value: 'America/New_York', label: 'America/New_York (EST/EDT)' }
+            ]}
+          />
         </div>
 
         <div className="border-t border-themeBorder/60 pt-6 space-y-4">
