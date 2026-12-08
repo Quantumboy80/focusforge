@@ -101,7 +101,7 @@ function Progress({ sessions = [], goals = [] }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
         {/* Daily Progress Chart (Bar) */}
-        <div className="bg-themeCard border border-themeBorder rounded-none p-6 shadow-sm">
+        <div className="bg-themeCard border border-themeBorder rounded-none p-6">
           <h3 className="text-xs font-black text-themeTextH mb-6 uppercase tracking-wider border-b border-themeBorder pb-3 flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-themeAccent" />
             <span>Weekly Study Volume</span>
@@ -125,7 +125,7 @@ function Progress({ sessions = [], goals = [] }) {
                       color: 'var(--text-h)'
                     }} 
                   />
-                  <Bar dataKey="mins" fill="var(--accent)" radius={[2, 2, 0, 0]} />
+                  <Bar dataKey="mins" fill="var(--chart-1)" radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -133,7 +133,7 @@ function Progress({ sessions = [], goals = [] }) {
         </div>
 
         {/* Category breakdown (Pie) */}
-        <div className="bg-themeCard border border-themeBorder rounded-none p-6 shadow-sm">
+        <div className="bg-themeCard border border-themeBorder rounded-none p-6">
           <h3 className="text-xs font-black text-themeTextH mb-6 uppercase tracking-wider border-b border-themeBorder pb-3 flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-themeAccent" />
             <span>Learning Distribution</span>
@@ -181,7 +181,7 @@ function Progress({ sessions = [], goals = [] }) {
       </div>
 
       {/* History Log */}
-      <div className="bg-themeCard border border-themeBorder rounded-none p-6 shadow-sm">
+      <div className="bg-themeCard border border-themeBorder rounded-none p-6">
         <h3 className="text-xs font-black text-themeTextH mb-6 uppercase tracking-wider border-b border-themeBorder pb-3">
           Session History Log
         </h3>
