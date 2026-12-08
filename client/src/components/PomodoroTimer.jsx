@@ -80,7 +80,7 @@ function PomodoroTimer({ defaultMinutes = 25, activeTaskTitle, onComplete }) {
           onClick={() => setIsActive(!isActive)}
           className={`flex-1 flex items-center justify-center gap-2 font-bold py-2.5 px-4 text-xs uppercase tracking-wider transition-colors ${
             isActive
-              ? 'bg-amber-600 hover:bg-amber-700 text-white'
+              ? 'bg-themeAccent hover:bg-themeAccentHover text-white'
               : 'bg-themeAccent hover:bg-themeAccentHover text-white'
           }`}
         >

@@ -30,7 +30,7 @@ function Progress({ sessions = [], goals = [] }) {
     value: categoryDataMap[cat]
   }));
 
-  const COLORS = ['var(--accent)', '#efa85c', '#72b6ae', 'var(--coral)'];
+  const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)'];
 
   // 3. Prepare Daily breakdown data (Bar Chart)
   const dailyDataMap = {};
@@ -76,7 +76,7 @@ function Progress({ sessions = [], goals = [] }) {
         </div>
 
         <div className="bg-themeCard border border-themeBorder rounded-none p-6 flex items-center gap-4">
-          <div className="w-12 h-12 bg-coral/10 border border-coral/20 flex items-center justify-center text-coral">
+          <div className="w-12 h-12 bg-themeAccent/10 border border-themeAccent/20 flex items-center justify-center text-themeAccent">
             <CheckSquare className="w-6 h-6" />
           </div>
           <div>
@@ -86,7 +86,7 @@ function Progress({ sessions = [], goals = [] }) {
         </div>
 
         <div className="bg-themeCard border border-themeBorder rounded-none p-6 flex items-center gap-4">
-          <div className="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+          <div className="w-12 h-12 bg-themeAccent/10 border border-themeAccent/20 flex items-center justify-center text-themeAccent">
             <Target className="w-6 h-6" />
           </div>
           <div>

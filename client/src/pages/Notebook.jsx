@@ -241,7 +241,7 @@ function Notebook() {
                   <span className="text-[11px] font-bold truncate max-w-[120px] uppercase font-mono">{n.title}</span>
                   <button
                     onClick={(e) => { e.stopPropagation(); handleDeleteNote(n.id); }}
-                    className="opacity-0 group-hover:opacity-100 hover:text-red-500 transition-opacity"
+                    className="opacity-0 group-hover:opacity-100 hover:text-themeTextH transition-opacity"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

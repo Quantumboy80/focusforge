@@ -3,12 +3,12 @@ function Heatmap({ data = {} }) {
   const cols = 22;
   const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-  // Intensity color mapping using the shared mint and warm amber accents
+  // Completion intensity uses neutral grayscale steps in both themes.
   const colorMap = (percentage) => {
     if (!percentage || percentage === 0) return 'bg-themeBg border-themeBorder/40';
-    if (percentage < 35) return 'bg-coral/20 border-coral/20 text-coral';
-    if (percentage < 70) return 'bg-coral/50 border-coral/30 text-white';
-    return 'bg-themeAccent border-themeAccent text-white heatmap-high-intensity';
+    if (percentage < 35) return 'bg-themeAccent/10 border-themeAccent/10 text-themeTextH';
+    if (percentage < 70) return 'bg-themeAccent/35 border-themeAccent/30 text-themeTextH';
+    return 'bg-themeAccent border-themeAccent text-themeBg heatmap-high-intensity';
   };
 
   const getCellData = (rowIdx, colIdx) => {
@@ -32,8 +32,8 @@ function Heatmap({ data = {} }) {
         <div className="flex items-center gap-1.5 text-[9px] text-themeText/60 font-bold uppercase font-mono">
           <span>Less</span>
           <div className="w-2.5 h-2.5 bg-themeBg border border-themeBorder/40" />
-          <div className="w-2.5 h-2.5 bg-coral/20 border border-coral/20 rounded-sm" />
-          <div className="w-2.5 h-2.5 bg-coral/50 border border-coral/30 rounded-sm" />
+          <div className="w-2.5 h-2.5 bg-themeAccent/10 border border-themeAccent/10 rounded-sm" />
+          <div className="w-2.5 h-2.5 bg-themeAccent/35 border border-themeAccent/30 rounded-sm" />
           <div className="w-2.5 h-2.5 bg-themeAccent border border-themeAccent rounded-sm" />
           <span>More</span>
         </div>

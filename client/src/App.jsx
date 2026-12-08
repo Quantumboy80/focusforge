@@ -7,10 +7,9 @@ import Progress from './pages/Progress';
 import Settings from './pages/Settings';
 import Home from './pages/Home';
 import Notebook from './pages/Notebook';
+import ThemeToggleButton from './components/ui/ThemeToggleButton';
 import { io } from 'socket.io-client';
 import {
-  Sun,
-  Moon,
   Flame,
   Snowflake,
   LayoutDashboard,
@@ -263,8 +262,11 @@ function App() {
     localStorage.clear();
   };
 
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  const toggleTheme = (requestedTheme) => {
+    const nextTheme = requestedTheme || (theme === 'light' ? 'dark' : 'light');
+    setTheme(nextTheme);
+    document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+    localStorage.setItem('theme', nextTheme);
   };
 
   if (!user) {
@@ -346,7 +348,7 @@ function App() {
           <div className="mt-auto px-4 pb-5">
             <div className="streak-panel rounded-2xl p-4">
               <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-coral/10 text-coral">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-themeAccent/10 text-themeAccent">
                   <Flame className="h-[18px] w-[18px] fill-current" />
                 </div>
                 <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-semibold text-themeText/60">{freezes} freezes</span>
@@ -357,7 +359,7 @@ function App() {
                 <span className="text-xs text-themeText/50">days in a row</span>
               </div>
               <div className="mt-3 flex items-center gap-1 text-[10px] font-semibold text-themeText/45">
-                <Snowflake className="h-3.5 w-3.5 text-sky-400" />
+                <Snowflake className="h-3.5 w-3.5 text-themeText" />
                 Keep a little momentum for tomorrow.
               </div>
             </div>
@@ -393,16 +395,9 @@ function App() {
 
             <div className="flex items-center gap-2 sm:gap-3">
               <div className="topbar-streak flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold sm:hidden">
-                <Flame className="h-4 w-4 text-coral" />{streak}
+                <Flame className="h-4 w-4 text-themeAccent" />{streak}
               </div>
-              <button
-                onClick={toggleTheme}
-                className="theme-toggle flex h-10 w-10 items-center justify-center rounded-xl border border-themeBorder text-themeText/65 transition-colors hover:text-themeTextH"
-                title="Toggle theme"
-                aria-label="Toggle theme"
-              >
-                {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
-              </button>
+              <ThemeToggleButton className="app-theme-toggle" theme={theme} onToggle={toggleTheme} />
               {user.avatarUrl && <img src={user.avatarUrl} alt="Profile" className="h-9 w-9 rounded-full border border-themeBorder object-cover lg:hidden" />}
             </div>
           </header>

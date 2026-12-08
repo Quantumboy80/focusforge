@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, Clock3, Flame, Moon, Sparkles, Sun, Target } from 'lucide-react';
+import { ArrowRight, Check, Clock3, Flame, Sparkles, Target } from 'lucide-react';
+import ThemeToggleButton from './ui/ThemeToggleButton';
 
 // These are the only decorative 3D images used in the intro. The supplied files
 // belong in client/public/icons/intro with these exact filenames.
@@ -81,15 +82,11 @@ export default function LoginExperience({
             <span className="login-brand-mark" aria-hidden="true">F</span>
             <span>FocusForge</span>
           </a>
-          <button
+          <ThemeToggleButton
             className="login-theme-toggle"
-            onClick={toggleLandingTheme}
-            type="button"
-            aria-label={landingTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={landingTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {landingTheme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-          </button>
+            theme={landingTheme}
+            onToggle={toggleLandingTheme}
+          />
         </div>
       </header>
 

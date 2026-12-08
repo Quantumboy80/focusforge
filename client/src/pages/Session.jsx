@@ -48,7 +48,7 @@ function Session({ tasks, addStudySession }) {
       </div>
 
       {logSuccess && (
-        <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 p-4 text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+        <div className="bg-themeAccent/5 border border-themeAccent/20 text-themeTextH p-4 text-xs font-bold uppercase tracking-wider flex items-center gap-2">
           <CheckCircle2 className="w-4.5 h-4.5" />
           Session logged successfully! Streak updated & progress recorded.
         </div>
