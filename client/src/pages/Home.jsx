@@ -51,8 +51,8 @@ function Home({ onLogin }) {
   };
 
   // Toggle Theme helper inside Landing Page
-  const toggleLandingTheme = () => {
-    const nextTheme = landingTheme === 'light' ? 'dark' : 'light';
+  const toggleLandingTheme = (requestedTheme) => {
+    const nextTheme = requestedTheme || (landingTheme === 'light' ? 'dark' : 'light');
     setLandingTheme(nextTheme);
     localStorage.setItem('theme', nextTheme);
     if (nextTheme === 'dark') {

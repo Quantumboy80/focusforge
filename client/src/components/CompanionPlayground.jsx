@@ -139,13 +139,13 @@ function PetInstance({ petId, data }) {
       {hearts.map(heart => (
         <div
           key={heart.id}
-          className="absolute -top-6 left-1/2 text-rose-500 text-xs animate-[heartFloat_1.2s_ease-out_forwards]"
+          className="absolute -top-6 left-1/2 text-themeTextH text-xs animate-[heartFloat_1.2s_ease-out_forwards]"
           style={{ 
             left: `calc(50% + ${heart.offsetLeft}px)`,
             transform: `scaleX(${isFlipped ? -1 : 1})`
           }}
         >
-          ❤️
+          ♥
         </div>
       ))}
 

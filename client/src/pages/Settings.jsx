@@ -112,7 +112,7 @@ function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
       </div>
 
       {successMsg && (
-        <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 p-4 text-xs font-bold uppercase tracking-wider font-mono">
+        <div className="bg-themeAccent/5 border border-themeAccent/20 text-themeTextH p-4 text-xs font-bold uppercase tracking-wider font-mono">
           {successMsg}
         </div>
       )}
@@ -232,7 +232,7 @@ function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
 
           <button
             onClick={handleReset}
-            className="flex-1 bg-themeBg hover:bg-themeCard border border-themeBorder hover:border-red-500 text-themeText hover:text-red-500 font-bold py-3 text-xs uppercase tracking-widest transition-all"
+            className="flex-1 bg-themeBg hover:bg-themeCard border border-themeBorder hover:border-themeTextH text-themeText hover:text-themeTextH font-bold py-3 text-xs uppercase tracking-widest transition-all"
           >
             Reset All Stats
           </button>
@@ -246,7 +246,7 @@ function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
 
           <button
             onClick={onLogout}
-            className="flex items-center gap-1.5 border border-red-500/20 hover:border-red-500 bg-red-500/5 hover:bg-red-500 text-red-650 hover:text-white font-bold px-4 py-2 text-xs uppercase tracking-widest transition-all"
+            className="flex items-center gap-1.5 border border-themeBorder hover:border-themeTextH bg-themeBg hover:bg-themeTextH text-themeText hover:text-themeBg font-bold px-4 py-2 text-xs uppercase tracking-widest transition-all"
           >
             <LogOut className="w-4 h-4" />
             Sign Out

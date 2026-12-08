@@ -15,18 +15,7 @@ function Goals({ goals, addGoal, deleteGoal }) {
     setNewTitle('');
   };
 
-  const getCategoryColor = (cat) => {
-    switch (cat) {
-      case 'dsa':
-        return 'bg-themeAccent/10 border-themeAccent/20 text-themeAccent';
-      case 'dev':
-        return 'bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400';
-      case 'ml':
-        return 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400';
-      default:
-        return 'bg-amber-500/10 border-amber-500/20 text-amber-600 dark:text-amber-400';
-    }
-  };
+  const getCategoryColor = () => 'bg-themeAccent/10 border-themeAccent/20 text-themeAccent';
 
   return (
     <div className="page-shell page-goals space-y-7 animate-fadeIn">
@@ -137,13 +126,13 @@ function Goals({ goals, addGoal, deleteGoal }) {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold uppercase tracking-wider px-3 py-1">
+                      <span className="bg-themeAccent/10 border border-themeAccent/20 text-themeAccent text-[9px] font-bold uppercase tracking-wider px-3 py-1">
                         Active
                       </span>
 
                       <button
                         onClick={() => deleteGoal(g.id)}
-                        className="p-1.5 border border-themeBorder hover:border-red-500 text-themeText/50 hover:text-red-500 transition-colors"
+                        className="p-1.5 border border-themeBorder hover:border-themeTextH text-themeText/50 hover:text-themeTextH transition-colors"
                         title="Delete Goal"
                       >
                         <Trash2 className="w-4 h-4" />
