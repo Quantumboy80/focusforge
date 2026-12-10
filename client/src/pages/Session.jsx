@@ -2,14 +2,17 @@ import { useState } from 'react';
 import PomodoroTimer from '../components/PomodoroTimer';
 import { Hourglass, CheckCircle2, ListFilter, AlertCircle } from 'lucide-react';
 import DropdownSelect from '../components/ui/DropdownSelect';
+import RecallLoopPanel from '../components/RecallLoopPanel';
 
-function Session({ tasks, addStudySession }) {
+function Session({ tasks, addStudySession, recallCards = [], addRecallCard, reviewRecallCard }) {
   const [selectedTask, setSelectedTask] = useState('');
   const [customMins, setCustomMins] = useState(25);
   const [manualTitle, setManualTitle] = useState('');
   const [manualTopic, setManualTopic] = useState('dsa');
   const [manualMins, setManualMins] = useState(25);
   const [logSuccess, setLogSuccess] = useState(false);
+  const [recallPrompt, setRecallPrompt] = useState('');
+  const [recallQueued, setRecallQueued] = useState(false);
 
   const incompleteTasks = tasks.filter(t => !t.done);
   const taskOptions = [
@@ -22,8 +25,21 @@ function Session({ tasks, addStudySession }) {
     const matchedTask = tasks.find(t => t.title === selectedTask);
     const topic = matchedTask ? matchedTask.topic : 'custom';
     addStudySession(title, topic, customMins);
+
+    const prompt = recallPrompt.trim();
+    if (prompt && addRecallCard) {
+      addRecallCard({
+        prompt,
+        taskId: matchedTask?.id || null,
+        taskTitle: matchedTask?.title || null,
+        topic
+      });
+      setRecallPrompt('');
+    }
+
+    setRecallQueued(Boolean(prompt && addRecallCard));
     setLogSuccess(true);
-    setTimeout(() => setLogSuccess(false), 3000);
+    setTimeout(() => setLogSuccess(false), 4000);
   };
 
   const handleManualSubmit = (e) => {
@@ -31,6 +47,7 @@ function Session({ tasks, addStudySession }) {
     const title = manualTitle.trim() || 'Self-Guided Study';
     addStudySession(title, manualTopic, manualMins);
     setManualTitle('');
+    setRecallQueued(false);
     setLogSuccess(true);
     setTimeout(() => setLogSuccess(false), 3000);
   };
@@ -43,14 +60,17 @@ function Session({ tasks, addStudySession }) {
           Study Workspace
         </h2>
         <p className="text-xs text-themeText/60 uppercase font-mono tracking-wider mt-1">
-          Ticking countdowns & session logging
+          Focus blocks, deliberate recall, and session logging
         </p>
       </div>
 
       {logSuccess && (
-        <div className="bg-themeAccent/5 border border-themeAccent/20 text-themeTextH p-4 text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-          <CheckCircle2 className="w-4.5 h-4.5" />
-          Session logged successfully! Streak updated & progress recorded.
+        <div className="bg-themeAccent/5 border border-themeAccent/20 text-themeTextH p-4 text-xs font-bold uppercase tracking-wider flex items-center gap-2" role="status" aria-live="polite">
+          <CheckCircle2 className="w-4 h-4 text-themeAccent" />
+          <span>
+            Session logged successfully. Streak and progress updated.
+            {recallQueued ? ' Recall question added to your due queue.' : ''}
+          </span>
         </div>
       )}
 
@@ -88,6 +108,7 @@ function Session({ tasks, addStudySession }) {
           </div>
 
           <PomodoroTimer
+            key={customMins}
             defaultMinutes={customMins}
             activeTaskTitle={selectedTask}
             onComplete={handleTimerComplete}
@@ -160,6 +181,13 @@ function Session({ tasks, addStudySession }) {
           </form>
         </div>
       </div>
+
+      <RecallLoopPanel
+        cards={recallCards}
+        recallPrompt={recallPrompt}
+        onPromptChange={setRecallPrompt}
+        onReview={reviewRecallCard}
+      />
     </div>
   );
 }

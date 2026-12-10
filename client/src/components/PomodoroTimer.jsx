@@ -1,15 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Play, Pause, RotateCcw } from 'lucide-react';
 
 function PomodoroTimer({ defaultMinutes = 25, activeTaskTitle, onComplete }) {
   const [seconds, setSeconds] = useState(defaultMinutes * 60);
   const [isActive, setIsActive] = useState(false);
+  const completionHandled = useRef(false);
   const totalSeconds = defaultMinutes * 60;
-
-  useEffect(() => {
-    setSeconds(defaultMinutes * 60);
-    setIsActive(false);
-  }, [defaultMinutes]);
 
   useEffect(() => {
     let interval = null;
@@ -17,7 +13,8 @@ function PomodoroTimer({ defaultMinutes = 25, activeTaskTitle, onComplete }) {
       interval = setInterval(() => {
         setSeconds((prev) => prev - 1);
       }, 1000);
-    } else if (seconds === 0) {
+    } else if (seconds === 0 && !completionHandled.current) {
+      completionHandled.current = true;
       setIsActive(false);
       if (onComplete) onComplete();
     }
@@ -90,6 +87,7 @@ function PomodoroTimer({ defaultMinutes = 25, activeTaskTitle, onComplete }) {
 
         <button
           onClick={() => {
+            completionHandled.current = false;
             setIsActive(false);
             setSeconds(defaultMinutes * 60);
           }}

@@ -92,9 +92,9 @@ function Settings({ user, onUserUpdate, onLogout, clearAllData }) {
   };
 
   const handleReset = () => {
-    if (window.confirm('Are you sure you want to reset all goals, tasks, and study sessions? This cannot be undone.')) {
+    if (window.confirm('Are you sure you want to reset all goals, tasks, study sessions, and recall prompts? This cannot be undone.')) {
       clearAllData();
-      setSuccessMsg('All custom stats reset to defaults!');
+      setSuccessMsg('Goals, tasks, sessions, and recall prompts reset to defaults.');
       setTimeout(() => setSuccessMsg(''), 3000);
     }
   };
