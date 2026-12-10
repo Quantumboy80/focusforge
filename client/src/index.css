@@ -6,40 +6,44 @@
 
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --bg-card: #fff;
-  --surface-raised: #f6f6f6;
-  --input-bg: #ffffff;
-  --border: rgba(20, 20, 22, 0.14);
-  --text: #66666a;
-  --text-h: #191919;
-  --accent: #191919;
-  --accent-hover: #3a3a3a;
-  --accent-soft: #555559;
-  --illustration-paper: #ededeb;
-  --chart-1: #2563eb;
-  --chart-2: #dc2626;
-  --chart-3: #16a34a;
-  --chart-4: #ea580c;
+  --bg: #f6f2ea;
+  --bg-card: #fffcf6;
+  --surface-raised: #eee8de;
+  --input-bg: #fffefa;
+  --border: rgba(67, 54, 39, 0.16);
+  --text: #6b6258;
+  --text-h: #282621;
+  --accent: #a45136;
+  --accent-hover: #843e2b;
+  --accent-soft: #bd805d;
+  --accent-foreground: #fffdf8;
+  --status-live: #a57932;
+  --illustration-paper: #e9dfd1;
+  --chart-1: #477da8;
+  --chart-2: #c65d49;
+  --chart-3: #ba852f;
+  --chart-4: #387e7c;
 }
 
 .dark {
   color-scheme: dark;
-  --bg: #191919;
-  --bg-card: #202020;
-  --surface-raised: #2b2b2b;
-  --input-bg: #1c1c1c;
-  --border: rgba(245, 245, 247, 0.14);
-  --text: #c2c2c2;
-  --text-h: #f2f2f2;
-  --accent: #f2f2f2;
-  --accent-hover: #d9d9d9;
-  --accent-soft: #bcbcc0;
-  --illustration-paper: #e7e7e5;
-  --chart-1: #60a5fa;
-  --chart-2: #f87171;
-  --chart-3: #4ade80;
-  --chart-4: #fbbf24;
+  --bg: #201e1a;
+  --bg-card: #292621;
+  --surface-raised: #343028;
+  --input-bg: #24221e;
+  --border: rgba(245, 236, 220, 0.15);
+  --text: #c8bdae;
+  --text-h: #f4ebdd;
+  --accent: #c9785b;
+  --accent-hover: #d78969;
+  --accent-soft: #e6a688;
+  --accent-foreground: #241e1a;
+  --status-live: #d1a85c;
+  --illustration-paper: #e2d7c8;
+  --chart-1: #82b1d3;
+  --chart-2: #e38a75;
+  --chart-3: #d8ae63;
+  --chart-4: #78b6b0;
 }
 
 @layer base {
@@ -157,8 +161,8 @@
 }
 
 .brand-mark {
-  color: var(--bg);
-  background: var(--text-h);
+  color: var(--accent-foreground);
+  background: var(--accent);
 }
 
 .streak-panel {
@@ -196,7 +200,7 @@
 }
 
 .presence-dot {
-  background: #858589;
+  background: var(--status-live);
 }
 
 .mobile-nav {
@@ -250,10 +254,11 @@ textarea:focus-visible {
 button.bg-themeAccent {
   border: 1px solid var(--accent);
   box-shadow: none;
+  color: var(--accent-foreground);
 }
 
 .dark button.bg-themeAccent {
-  color: var(--bg);
+  color: var(--accent-foreground);
 }
 
 .ui-switch:hover,
@@ -649,8 +654,8 @@ main h4 {
   height: 2.15rem;
   place-items: center;
   border-radius: 0.72rem;
-  background: var(--text-h);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--accent-foreground);
   font-family: 'Manrope', sans-serif;
   font-size: 1.08rem;
   font-weight: 800;
@@ -785,7 +790,7 @@ main h4 {
   width: 0.43rem;
   height: 0.43rem;
   border-radius: 50%;
-  background: #858589;
+  background: var(--status-live);
 }
 
 .login-metrics {
@@ -949,7 +954,7 @@ main h4 {
   border-radius: 0.55rem;
   background: var(--accent);
   box-shadow: none;
-  color: #fff;
+  color: var(--accent-foreground);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 800;
@@ -957,7 +962,7 @@ main h4 {
 }
 
 .login-submit-button:hover { background: var(--accent-hover); }
-.dark .login-submit-button { color: var(--bg); }
+.dark .login-submit-button { color: var(--accent-foreground); }
 
 .login-signup {
   margin: 1.35rem 0 0;

@@ -41,6 +41,27 @@ const defaultSessions = [
   { id: 's3', title: 'Setup GSoC git hooks', topic: 'custom', durationMins: 45, timestamp: new Date(Date.now() - 259200000).toISOString() }
 ];
 
+const recallStorageKey = 'focusforge:recall-loop:v1';
+const recallIntervals = { missed: 1, partial: 3, solid: 7 };
+
+const isValidRecallCard = (card) => card
+  && typeof card.id === 'string'
+  && typeof card.prompt === 'string'
+  && typeof card.createdAt === 'string'
+  && Number.isFinite(Date.parse(card.createdAt))
+  && typeof card.dueAt === 'string'
+  && Number.isFinite(Date.parse(card.dueAt));
+
+const loadRecallCards = () => {
+  try {
+    const stored = JSON.parse(localStorage.getItem(recallStorageKey) || 'null');
+    if (stored?.version !== 1 || !Array.isArray(stored.cards)) return [];
+    return stored.cards.filter(isValidRecallCard);
+  } catch {
+    return [];
+  }
+};
+
 const pages = [
   { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
   { id: 'goals', label: 'Goals', icon: Target },
@@ -159,6 +180,8 @@ function App() {
     return saved ? JSON.parse(saved) : defaultSessions;
   });
 
+  const [recallCards, setRecallCards] = useState(loadRecallCards);
+
   const [streak, setStreak] = useState(() => {
     const saved = localStorage.getItem('streak');
     return saved ? Number(saved) : 5;
@@ -181,6 +204,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem('sessions', JSON.stringify(sessions));
   }, [sessions]);
+
+  useEffect(() => {
+    localStorage.setItem(recallStorageKey, JSON.stringify({ version: 1, cards: recallCards }));
+  }, [recallCards]);
 
   useEffect(() => {
     localStorage.setItem('streak', streak.toString());
@@ -253,10 +280,51 @@ function App() {
     }));
   };
 
+  const addRecallCard = ({ prompt, taskId = null, taskTitle = null, topic = 'custom' }) => {
+    const now = new Date();
+    const newCard = {
+      id: `r-${globalThis.crypto.randomUUID()}`,
+      prompt: prompt.trim(),
+      taskId,
+      taskTitle,
+      topic,
+      createdAt: now.toISOString(),
+      dueAt: now.toISOString(),
+      intervalDays: 0,
+      reviewCount: 0,
+      lastRating: null,
+      status: 'due'
+    };
+
+    if (!newCard.prompt) return;
+    setRecallCards((previous) => [newCard, ...previous]);
+  };
+
+  const reviewRecallCard = (cardId, rating) => {
+    const intervalDays = recallIntervals[rating];
+    if (!intervalDays) return;
+
+    const dueAt = new Date();
+    dueAt.setHours(0, 0, 0, 0);
+    dueAt.setDate(dueAt.getDate() + intervalDays);
+
+    setRecallCards((previous) => previous.map((card) => card.id === cardId
+      ? {
+        ...card,
+        dueAt: dueAt.toISOString(),
+        intervalDays,
+        reviewCount: (Number(card.reviewCount) || 0) + 1,
+        lastRating: rating,
+        status: 'scheduled'
+      }
+      : card));
+  };
+
   const clearAllData = () => {
     setGoals(defaultGoals);
     setTasks(defaultTasks);
     setSessions(defaultSessions);
+    setRecallCards([]);
     setStreak(5);
     setFreezes(2);
     localStorage.clear();
@@ -285,6 +353,9 @@ function App() {
       addGoal,
       deleteGoal,
       addStudySession,
+      recallCards,
+      addRecallCard,
+      reviewRecallCard,
       setStreak,
       setFreezes
     };
@@ -351,7 +422,7 @@ function App() {
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-themeAccent/10 text-themeAccent">
                   <Flame className="h-[18px] w-[18px] fill-current" />
                 </div>
-                <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-semibold text-themeText/60">{freezes} freezes</span>
+                <span className="rounded-full border border-themeBorder px-2.5 py-1 text-[10px] font-semibold text-themeText/60">{freezes} freezes</span>
               </div>
               <p className="mt-3 text-xs font-semibold text-themeText/60">Your current streak</p>
               <div className="mt-0.5 flex items-baseline gap-1.5">

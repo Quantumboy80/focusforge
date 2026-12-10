@@ -207,7 +207,7 @@ function Dashboard({
                   aria-pressed={taskFilter === filter.id}
                   className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider border transition-colors ${taskFilter === filter.id ? 'bg-themeAccent text-white border-themeAccent' : 'bg-themeBg text-themeText/70 border-themeBorder hover:border-themeAccent'}`}
                 >
-                  {filter.label} <span className={taskFilter === filter.id ? 'text-white/70' : 'text-themeText/40'}>{filter.count}</span>
+                  {filter.label} <span className={taskFilter === filter.id ? 'opacity-70' : 'text-themeText/40'}>{filter.count}</span>
                 </button>
               ))}
             </div>
@@ -228,6 +228,7 @@ function Dashboard({
 
         <div className="space-y-8 flex flex-col items-center lg:items-stretch">
           <PomodoroTimer
+            key={activeTask ? activeTask.id : 'default'}
             defaultMinutes={activeTask ? activeTask.mins : 25}
             activeTaskTitle={activeTask ? activeTask.title : ''}
             onComplete={handleTimerComplete}
